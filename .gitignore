@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Model files
+bert-sentiment-model/
+*.safetensors
+*.bin
+
+# Dataset files
+data/
+datasets/
+
+# Environment variables
+.env
