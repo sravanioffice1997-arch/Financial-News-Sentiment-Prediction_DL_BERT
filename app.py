@@ -30,14 +30,6 @@ MAX_LEN = 128
 # validation.csv is found, so the distribution chart always shows something.
 FALLBACK_LABEL_COUNTS = {"Bearish": 1442, "Bullish": 1923, "Neutral": 6178}
 
-# Comparison numbers from your notebook, used to render the results table
-RESULTS = pd.DataFrame([
-    {"Model": "SimpleRNN", "Accuracy": 0.5959, "Macro F1": 0.4782},
-    {"Model": "LSTM",      "Accuracy": 0.6558, "Macro F1": 0.2640},
-    {"Model": "GRU",       "Accuracy": 0.7848, "Macro F1": 0.7119},
-    {"Model": "BERT",      "Accuracy": 0.8794, "Macro F1": 0.8461},
-])
-
 # ------------------------------------------------------------------
 # Page setup
 # ------------------------------------------------------------------
@@ -162,27 +154,3 @@ ax2.set_title(chart_title)
 for i, v in enumerate(dist.values):
     ax2.text(i, v + max(dist.values) * 0.01, str(v), ha="center")
 st.pyplot(fig2)
-
-st.divider()
-
-# ------------------------------------------------------------------
-# Section 3: Model comparison table
-# ------------------------------------------------------------------
-st.header("🏆 Model Comparison")
-st.dataframe(
-    RESULTS.style.format({"Accuracy": "{:.2%}", "Macro F1": "{:.4f}"}),
-    hide_index=True,
-    use_container_width=True,
-)
-
-fig3, ax3 = plt.subplots(figsize=(5, 3))
-x = np.arange(len(RESULTS))
-width = 0.35
-ax3.bar(x - width / 2, RESULTS["Accuracy"], width, label="Accuracy", color="#3498db")
-ax3.bar(x + width / 2, RESULTS["Macro F1"], width, label="Macro F1", color="#f39c12")
-ax3.set_xticks(x)
-ax3.set_xticklabels(RESULTS["Model"])
-ax3.set_ylim(0, 1)
-ax3.legend()
-ax3.set_title("Accuracy vs Macro F1 across models")
-st.pyplot(fig3)
